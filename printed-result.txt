@@ -1,0 +1,50 @@
+Task 2: Milk Slip Pricing Engine
+
+ACCEPTED MILK — amount comparison
+Case | Calculated amount | Expected amount | Result
+G01 | 178.00 | 178.00 | OK
+G02 | 204.04 | 204.04 | OK
+G03 | 281.70 | 281.70 | OK
+G04 | 215.67 | 215.67 | OK
+G05 | 251.65 | 251.65 | OK
+G07 | 93.60 | 93.60 | OK
+G15 | 18.05 | 18.05 | OK
+G17 | 407.48 | 407.48 | OK
+G18 | 194.04 | 194.04 | OK
+G19 | 145.32 | 145.32 | OK
+G20 | 236.04 | 236.04 | OK
+G24 | 182.00 | 182.00 | OK
+G25 | 252.70 | 252.70 | OK
+G26 | 246.70 | 246.70 | OK
+G27 | 178.00 | 178.00 | OK
+G28 | 327.96 | 327.96 | OK
+G31 | 187.14 | 187.14 | OK
+G32 | 361.00 | 361.00 | OK
+G35 | 415.56 | 415.56 | OK
+G36 | 72.20 | 72.20 | OK
+
+REFUSED / NOT ACCEPTED MILK
+G06 | REJECTED_LOW_FAT | 2.99 truncates to 2.9 - below the cow chart
+G08 | CAPPED | FAT above chart: use the 5.0 row - status CAPPED
+G09 | CAPPED | SNF above chart: use the 9.5 column - status CAPPED
+G10 | REJECTED_LOW_FAT | buffalo FAT below 5.0
+G11 | REJECTED_LOW_SNF | cow SNF below 7.5
+G12 | REJECTED_COB | clot-on-boiling failed: not paid
+G13 | REJECTED_COB | COB fail wins over low FAT (rule order)
+G14 | REJECTED_QUANTITY | less than 0.5 litre
+G16 | REJECTED_QUANTITY | 0.44 rounds to 0.4: rejected
+G21 | REJECTED_BAD_DATA | unknown milk type
+G22 | REJECTED_BAD_DATA | blank FAT
+G23 | REJECTED_BAD_DATA | litres is not a plain number
+G29 | REJECTED_COB | COB value is case-insensitive
+G30 | REJECTED_BAD_DATA | blank COB is bad data
+G33 | REJECTED_LOW_FAT | MIXED uses cow limits: 2.9 is too low
+G34 | CAPPED | FAT above chart in lean season: capped and then bonus
+
+TOTAL
+Accepted rows: 20
+Not accepted rows: 16
+Total amount: Rs. 4448.85
+
+How to run: compile with javac and run with the CSV file path.
+BigDecimal is used because decimal rupee calculations must be exact; double can introduce binary floating-point rounding errors.
